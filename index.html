@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Price Pulse | Smart Pricing</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>⚡ Price Pulse</h2>
+    <p class="tagline">Smart Pricing Platform</p>
+
+    <nav>
+        <a class="active" href="#">▦ Dashboard</a>
+        <a href="#products">▣ Products</a>
+        <a href="#recommendations">✦ Recommendations</a>
+        <a href="#upload">↑ Upload Data</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <p>HackNova 2026</p>
+        <small>Track 3: Price Pulse</small>
+    </div>
+</div>
+
+<main>
+    <header>
+        <div>
+            <h1>Dashboard</h1>
+            <p>Welcome to your smart pricing dashboard.</p>
+        </div>
+        <span class="status">● System Active</span>
+    </header>
+
+    <section class="stats">
+        <div class="stat-card">
+            <p>Total Products</p>
+            <h2 id="totalProducts">8</h2>
+            <small>Products in catalogue</small>
+        </div>
+
+        <div class="stat-card">
+            <p>Total Stock</p>
+            <h2 id="totalStock">2445</h2>
+            <small>Units available</small>
+        </div>
+
+        <div class="stat-card">
+            <p>Average Margin</p>
+            <h2 id="avgMargin">--</h2>
+            <small>Gross margin</small>
+        </div>
+
+        <div class="stat-card">
+            <p>Low Margin Alerts</p>
+            <h2 id="lowMargin">--</h2>
+            <small>Products needing attention</small>
+        </div>
+    </section>
+
+    <section class="panel" id="upload">
+        <div class="section-heading">
+            <div>
+                <h2>Upload Product Data</h2>
+                <p>Import your product catalogue using CSV.</p>
+            </div>
+            <label class="upload-btn">
+                Choose CSV File
+                <input type="file" id="csvFile" accept=".csv">
+            </label>
+        </div>
+        <p id="uploadMessage">You can also use the sample products below.</p>
+    </section>
+
+    <section class="panel" id="products">
+        <div class="section-heading">
+            <div>
+
+<!-- Add New Product Form -->
+<div class="add-product-form">
+    <h3>Add New Product</h3>
+
+    <form id="productForm">
+
+        <input type="text" id="sku"
+            placeholder="Product SKU" required>
+
+        <input type="text" id="productName"
+            placeholder="Product Name" required>
+
+        <input type="number" id="cost"
+            placeholder="Cost Price (₹)" min="0" step="0.01" required>
+
+        <input type="number" id="price"
+            placeholder="Selling Price (₹)" min="0.01" step="0.01" required>
+
+        <input type="number" id="stock"
+            placeholder="Stock Units" min="0" step="1" required>
+
+        <button type="submit">+ Add Product</button>
+
+    </form>
+
+    <p id="formMessage"></p>
+</div>
+
+                <h2>Product Catalogue 
+                    
+<section class="pricing-section">
+    <h2>Smart Pricing Dashboard</h2>
+    
+<section class="analytics-section">
+    <h2>Profit Analytics Dashboard</h2>
+    
+<section class="inventory-section">
+
+    <h2>Smart Inventory Management</h2>
+<section class="sales-section">
+
+    <h2>Sales Management</h2>
+    
+<section class="reports-section">
+
+    <h2>Business Reports Dashboard</h2>
+    
+<section class="customer-section">
+
+    <h2>Customer Management</h2>
+    
+<section class="purchase-history-section">
+
+    <h2>Customer Purchase History</h2>
+    
+<section class="customer-analytics">
+
+    <h2>Customer Analytics Dashboard</h2>
+    
+<section class="advanced-sales-section">
+
+    <h2>Advanced Sales Analytics</h2>
+
+    <div class="sales-chart-card">
+        <h3>Daily Revenue (Last 7 Days)</h3>
+        <canvas id="dailySalesChart"></canvas>
+    </div>
+
+    <div class="sales-chart-card">
+        <h3>Monthly Revenue (Last 6 Months)</h3>
+        <canvas id="monthlySalesChart"></canvas>
+    </div>
+
+    <div class="sales-chart-card">
+        <h3>Top Selling Products</h3>
+        <canvas id="topProductsChart"></canvas>
+    </div>
+
+</section>
+
+
+    <div class="customer-analytics-grid">
+
+        <div class="analytics-card">
+            <h3>Total Customer Revenue</h3>
+            <p id="customerRevenue">₹0</p>
+        </div>
+
+        <div class="analytics-card">
+            <h3>Top Spending Customer</h3>
+            <p id="topCustomer">N/A</p>
+        </div>
+
+        <div class="analytics-card">
+            <h3>Most Frequent Customer</h3>
+            <p id="frequentCustomer">N/A</p>
+        </div>
+
+        <div class="analytics-card">
+            <h3>Repeat Customers</h3>
+            <p id="repeatCustomerCount">0</p>
+        </div>
+
+    </div>
+
+    <h3>Customer Performance</h3>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Customer</th>
+                    <th>Total Orders</th>
+                    <th>Total Spending</th>
+                </tr>
+            </thead>
+
+            <tbody id="customerAnalyticsBody"></tbody>
+        </table>
+    </div>
+
+</section>
+
+
+    <label>Select Customer</label>
+
+    <select id="historyCustomer">
+        <option value="">Select Customer</option>
+    </select>
+
+    <div class="purchase-summary">
+        <h3>Total Orders: <span id="historyOrders">0</span></h3>
+        <h3>Total Spending: <span id="historySpending">₹0</span></h3>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Quantity</th>
+                    <th>Revenue</th>
+                    <th>Profit</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody id="purchaseHistoryBody"></tbody>
+        </table>
+    </div>
+
+</section>
+
+
+    <div class="customer-form">
+        <h3>Add New Customer</h3>
+
+        <label>Customer Name</label>
+        <input type="text" id="customerName"
+               placeholder="Enter customer name">
+
+        <label>Phone Number</label>
+        <input type="tel" id="customerPhone"
+               placeholder="Enter phone number">
+
+        <button id="addCustomerBtn">
+            Add Customer
+        </button>
+
+        <p id="customerMessage"></p>
+    </div>
+
+    <div class="customer-summary">
+        <div class="customer-card">
+            <h3>Total Customers</h3>
+            <p id="totalCustomers">0</p>
+        </div>
+
+        <div class="customer-card">
+            <h3>Repeat Customers</h3>
+            <p id="repeatCustomers">0</p>
+        </div>
+    </div>
+
+    <h3>Customer Records</h3>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Phone</th>
+                    <th>Total Orders</th>
+                    <th>Total Spending</th>
+                </tr>
+            </thead>
+
+            <tbody id="customerTableBody"></tbody>
+        </table>
+    </div>
+
+</section>
+
+
+    <div class="report-summary">
+        <div class="report-card">
+            <h3>Today's Revenue</h3>
+            <p id="dailyRevenue">₹0</p>
+        </div>
+
+        <div class="report-card">
+            <h3>Weekly Revenue</h3>
+            <p id="weeklyRevenue">₹0</p>
+        </div>
+
+        <div class="report-card">
+            <h3>Monthly Revenue</h3>
+            <p id="monthlyRevenue">₹0</p>
+        </div>
+
+        <div class="report-card">
+            <h3>Total Transactions</h3>
+            <p id="totalTransactions">0</p>
+        </div>
+    </div>
+
+    <h3>Best Selling Products</h3>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Total Units Sold</th>
+                    <th>Total Revenue</th>
+                </tr>
+            </thead>
+
+            <tbody id="bestSellingBody"></tbody>
+        </table>
+    </div>
+
+    <button id="downloadSalesReport">
+        Download Sales Report CSV
+    </button>
+
+</section>
+
+
+    <div class="sales-form">
+
+        <h3>Record New Sale</h3>
+
+        <label>Select Product</label>
+        <select id="saleProduct">
+            <option value="">Select a product</option>
+        </select>
+
+        <label>Quantity Sold</label>
+        <input
+            type="number"
+            id="saleQuantity"
+            min="1"
+            step="1"
+            placeholder="Enter quantity"
+        >
+
+        <button id="recordSaleBtn">
+            Record Sale
+        </button>
+
+        <p id="saleMessage" aria-live="polite"></p>
+
+    </div>
+
+    <div class="sales-summary">
+
+        <div class="sales-card">
+            <h3>Total Sales</h3>
+            <p id="totalSales">₹0</p>
+        </div>
+
+        <div class="sales-card">
+            <h3>Total Sales Profit</h3>
+            <p id="totalSalesProfit">₹0</p>
+        </div>
+
+        <div class="sales-card">
+            <h3>Units Sold</h3>
+            <p id="totalUnitsSold">0</p>
+        </div>
+
+    </div>
+
+    <h3>Sales History</h3>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Quantity</th>
+                    <th>Revenue</th>
+                    <th>Profit</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody id="salesHistoryBody"></tbody>
+        </table>
+    </div>
+
+</section>
+
+
+
+    <div class="inventory-summary">
+
+        <div class="inventory-card">
+            <h3>Out of Stock</h3>
+            <p id="outOfStockCount">0</p>
+        </div>
+
+        <div class="inventory-card">
+            <h3>Low Stock</h3>
+            <p id="lowStockCount">0</p>
+        </div>
+
+        <div class="inventory-card">
+            <h3>In Stock</h3>
+            <p id="inStockCount">0</p>
+        </div>
+
+    </div>
+
+    <h3>Inventory Status</h3>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>SKU</th>
+                    <th>Available Stock</th>
+                    <th>Status</th>
+                    <th>Reorder Suggestion</th>
+                </tr>
+            </thead>
+
+            <tbody id="inventoryTableBody">
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+    
+<section class="charts-section">
+    <h2>Product Performance Charts</h2>
+
+    <div class="chart-box">
+        <h3>Product-wise Potential Profit</h3>
+        <div id="profitChart"></div>
+    </div>
+
+    <div class="chart-box">
+        <h3>Product-wise Stock Analysis</h3>
+        <div id="stockChart"></div>
+    </div>
+
+    <div class="top-products">
+        <h3>Product Performance Summary</h3>
+        <p id="highestProfit"></p>
+        <p id="lowestProfit"></p>
+    </div>
+</section>
+
+
+    <div class="analytics-grid">
+
+        <div class="analytics-card">
+            <h3>Total Investment</h3>
+            <p id="totalInvestment">₹0</p>
+        </div>
+
+        <div class="analytics-card">
+            <h3>Expected Revenue</h3>
+            <p id="expectedRevenue">₹0</p>
+        </div>
+
+        <div class="analytics-card">
+            <h3>Potential Profit</h3>
+            <p id="potentialProfit">₹0</p>
+        </div>
+
+        <div class="analytics-card">
+            <h3>Total Stock Units</h3>
+            <p id="totalStockUnits">0</p>
+        </div>
+
+    </div>
+</section>
+
+
+    <p>AI-based Product Pricing Recommendations</p>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Current Price</th>
+                    <th>Recommended Price</th>
+                    <th>Profit Margin</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="pricingTableBody">
+            </tbody>
+        </table>
+    </div>
+</section>
+<div class="table-wrapper"></div></h2>
+                <p>Manage and analyse your products.</p>
+            </div>
+            
+<div class="catalogue-actions">
+    <input type="text" id="searchInput"
+           placeholder="Search products...">
+
+    <button id="downloadCSV">
+        ↓ Download CSV
+    </button>
+</div>
+
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Cost</th>
+                        <th>Current Price</th>
+                        <th>Stock</th>
+                        <th>Margin</th>
+                        <th>Safe Price Floor</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="productTable"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="panel" id="recommendations">
+        <h2>Smart Pricing Insights</h2>
+        <p>Recommendations based on your product cost and a
+           minimum 20% gross margin.</p>
+        <div id="insights"></div>
+    </section>
+
+    <footer>
+        Price Pulse © 2026 | HackNova 2026
+    </footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
